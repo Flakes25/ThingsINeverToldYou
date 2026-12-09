@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things I Never Told You</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><h1>Things I Never Told You</h1><span>Every light is a message. Click one to read it.</span></div><nav><button class="tab on" data-t="live">Live view</button><button class="tab" data-t="leave">Leave a message</button></nav><button class="abt" id="abt">About</button></header>
+<main>
+  <div id="stage"><canvas id="c"></canvas><div id="feed"></div><div id="count"></div><div id="acts"><button id="open">✉ Leave a message</button><button id="rnd">✦ Random letter</button></div><div id="read"></div><div id="zm"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="sn" aria-label="Toggle sound">♪</button></div></div>
+  <aside><button class="x2" id="shut" aria-label="Close">×</button>
+    <h2>Say it now</h2>
+    <input id="to" maxlength="30" placeholder="To… (optional), e.g. my mother">
+    <textarea id="txt" maxlength="140" placeholder="I never told you…"></textarea>
+    <input id="nm" maxlength="24" placeholder="Sign it, or stay anonymous">
+    <div id="hint">First, click the globe to choose where this belongs.</div>
+    <div class="two"><button id="go" disabled>Put on globe</button><button id="tear" disabled>Tear it</button></div>
+    
+    <div id="list"></div>
+  </aside>
+</main>
+<div id="veil"></div><div id="about"><div class="card"><h3>Things I Never Told You</h3><p>Everyone is carrying something they never said.</p><p>Write it here and it becomes a small light on the globe, left for strangers to find. No name needed. No reply expected.</p><p>Spin the globe. Click a light. Read what someone couldn’t say out loud. Then, if you want to, leave one of your own.</p><button id="begin">Open the letters</button></div></div>
+<script src="app.js"></script>
+</body>
+</html>
