@@ -208,7 +208,7 @@ setTimeout(function(){f.animate([{transform:'translate(0,0) scale(1) rotate(0deg
 setTimeout(function(){f.remove();msgs.push(m);m.born=performance.now();popup(m);render()},1900)}
 var snd=true,AC=null,rndBtn=document.getElementById('rnd');
 /* BACKGROUND MUSIC: to use your own track, put its file path here, e.g. MUSIC_SRC='ambient.mp3'. Left empty, a soft generated drone plays instead. */
-var MUSIC_SRC='',bgm=null,drone=null,begun=false;
+var MUSIC_SRC='assets/ambient.mp3',bgm=null,drone=null,begun=false;
 function startMusic(){if(begun||!snd)return;begun=true;try{if(MUSIC_SRC){bgm=new Audio(MUSIC_SRC);bgm.loop=true;bgm.volume=0;var pr=bgm.play();if(pr&&pr.catch)pr.catch(function(){});var v=0,iv=setInterval(function(){v=Math.min(.3,v+.01);bgm.volume=v;if(v>=.3)clearInterval(iv)},120)}else startDrone()}catch(e){}}
 function startDrone(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(drone)return;var t=AC.currentTime,mg=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;mg.gain.setValueAtTime(0,t);mg.gain.linearRampToValueAtTime(.14,t+4);lp.connect(mg);mg.connect(AC.destination);
 [110,164.81,220,277.18,329.63].forEach(function(fr,i){[-3,3].forEach(function(dt){var o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='sine';o.frequency.value=fr;o.detune.value=dt;g.gain.value=.12/(1+i*.35);l.frequency.value=.05+i*.03;lg.gain.value=g.gain.value*.6;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start()})});
