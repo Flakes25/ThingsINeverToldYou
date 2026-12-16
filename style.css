@@ -42,27 +42,46 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #read .rp{background:none;border:0;color:#8a7a68;font:12px system-ui,sans-serif;text-decoration:underline;margin-left:12px;padding:6px}#read .rp:disabled{text-decoration:none}
 
 /* Prevent long popup messages from breaking the UI */
+
 .pop {
-  max-height: 150px;
-  overflow-y: auto;
-  overflow-x: hidden;
+  position: relative;
+  pointer-events: auto;
+  cursor: pointer;
+  background: #efe3c8;
+  color: #3a2a20;
+  padding: 14px 46px 16px 16px;
+
+  /* Keep popup compact */
+  max-height: 145px;
+  overflow: hidden;
+
+  /* Message formatting */
+  font: italic 15px/1.4 Georgia, serif;
   overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  scrollbar-width: thin;
-  scrollbar-color: #a08e7a transparent;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+
+  /* Existing design */
+  clip-path: polygon(
+    0 5%, 8% 0, 20% 4%, 35% 0,
+    50% 4%, 65% 0, 80% 3%, 92% 0,
+    100% 4%, 99% 50%, 100% 95%,
+    90% 100%, 75% 96%, 60% 100%,
+    45% 96%, 30% 100%, 15% 96%,
+    5% 100%, 0 94%, 1% 50%
+  );
+
+  animation: pin .5s ease both;
+  transition: opacity .6s, transform .6s;
 }
 
-/* Keep popup text readable */
 .pop b {
-  overflow-wrap: anywhere;
+  display: block;
+  font: 600 13px system-ui, sans-serif;
+  color: #7a2a34;
 }
 
-/* Mobile popup adjustment */
-@media (max-width: 760px) {
-  #feed .pop {
-    max-height: 110px;
-    overflow-y: auto;
-  }
+.pop small {
+  display: block;
+  font: 11px system-ui, sans-serif;
+  color: #7a6a58;
+  margin-top: 4px;
 }
